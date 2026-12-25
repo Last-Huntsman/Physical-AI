@@ -1,0 +1,6 @@
+sprint4/dataset/train_10k/videos/observation.images.front/chunk-000/file-000.mp4 filter=lfs diff=lfs merge=lfs -text
+sprint4/dataset/train_10k/data/chunk-000/file-000.parquet filter=lfs diff=lfs merge=lfs -text
+sprint4/logs/bc_1k/checkpoints/best.pt filter=lfs diff=lfs merge=lfs -text
+sprint4/logs/bc_1k/checkpoints/last.pt filter=lfs diff=lfs merge=lfs -text
+sprint4/logs/bc_10k/checkpoints/best.pt filter=lfs diff=lfs merge=lfs -text
+sprint4/logs/bc_10k/checkpoints/last.pt filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panda · Парное сравнение</title>
+<style>
+*{box-sizing:border-box}body{max-width:1060px;margin:0 auto;padding:32px 22px;background:#f4f6f7;color:#10273a;font:16px/1.5 system-ui}
+header,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{font-weight:680;letter-spacing:.11em;font-size:12px;color:#007865}h1{font-size:clamp(23px,4vw,36px);line-height:1.2;margin:.4em 0}
+p{margin:.5em 0;color:#455669}a{color:#006354}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0}
+section{padding:14px;background:white;border-radius:16px;border:1px solid #d6e0e5}select,button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #ccd9dc;background:white;color:#163545;border-radius:8px;padding:8px}
+select{max-width:100%;width:100%}button.active,#go{background:#12354c;color:white}button{min-width:36px}
+video{display:block;width:100%;max-height:374px;background:#102336;object-fit:contain;margin:12px 0;border-radius:8px}
+output{display:block;font-variant-numeric:tabular-nums}strong{font-weight:700;color:#00745b}strong.miss{color:#a3480f}
+#picks{display:flex;gap:5px;flex-wrap:wrap;margin:15px 0}#picks button{font-size:14px;padding:6px;border-bottom:4px solid #c8d6dd}
+#picks button.diff{border-bottom-color:#da7b29}input{width:100%;accent-color:#007b66;margin:16px 0}
+@media(max-width:650px){body{padding:14px}main{gap:6px}section{padding:6px}select,output{font-size:13px}}
+</style>
+<header><small>FRANKA PANDA  /  SPRINT4</small><a href="RESULTS.md">Отчёт</a></header>
+<h1>Пять секунд на перенос</h1>
+<p>Выберите две серии и номер старта. Оранжевой чертой выделены старты с разными исходами.</p>
+<div id="picks"></div><div class="controls"><b id="info"></b><span id="pairs"></span></div>
+<main><section><select aria-label="Левая серия"></select><video muted playsinline preload="auto"></video><output></output></section>
+<section><select aria-label="Правая серия"></select><video muted playsinline preload="auto"></video><output></output></section></main>
+<div class="controls"><button id="go">▶ Воспроизвести пару</button><button id="again">К началу</button><span id="clock"></span><a id="raw0">MP4 слева</a><a id="raw1">MP4 справа</a></div>
+<input aria-label="Модельное время" type="range" min="0" max="1" value="0" step="0.01">
+<p>Короткий эпизод остаётся на последнем кадре. Ползунок показывает время симуляции. Показаны наблюдения камеры гриппера до действия и после каждого шага.</p>
+<p id="error" role="status"></p><p><a href="../README.md">Происхождение данных</a></p>
+<script>
+const data={"best": [{"start": 0.0, "length": 3.55, "steps": 71, "hit": 1, "mm": 38.122561472511244, "seed": 942082305}, {"start": 3.6, "length": 5.0, "steps": 100, "hit": 0, "mm": 147.16639896290258, "seed": 1145077126}, {"start": 8.65, "length": 4.55, "steps": 91, "hit": 1, "mm": 41.84216089733705, "seed": 1773871898}, {"start": 13.25, "length": 5.0, "steps": 100, "hit": 0, "mm": 156.52518035015402, "seed": 1980789688}, {"start": 18.3, "length": 5.0, "steps": 100, "hit": 0, "mm": 189.99262772359404, "seed": 2047133773}, {"start": 23.35, "length": 4.35, "steps": 87, "hit": 1, "mm": 47.04663801942143, "seed": 1988008269}, {"start": 27.75, "length": 4.3, "steps": 86, "hit": 1, "mm": 49.570533816067915, "seed": 381818397}, {"start": 32.1, "length": 4.95, "steps": 99, "hit": 1, "mm": 44.32368437428269, "seed": 889207412}, {"start": 37.1, "length": 1.2, "steps": 24, "hit": 1, "mm": 31.632891277304342, "seed": 2058534300}, {"start": 38.35, "length": 5.0, "steps": 100, "hit": 0, "mm": 325.7385057936032, "seed": 84665779}, {"start": 43.4, "length": 1.15, "steps": 23, "hit": 1, "mm": 47.589027331394036, "seed": 2094013439}, {"start": 44.6, "length": 2.75, "steps": 55, "hit": 1, "mm": 42.85790007895482, "seed": 523372485}, {"start": 47.4, "length": 5.0, "steps": 100, "hit": 0, "mm": 158.80916750220896, "seed": 851009484}, {"start": 52.45, "length": 1.1, "steps": 22, "hit": 1, "mm": 24.480380985358835, "seed": 1252261916}, {"start": 53.6, "length": 2.5, "steps": 50, "hit": 1, "mm": 47.654617932684324, "seed": 1768303234}, {"start": 56.15, "length": 1.2, "steps": 24, "hit": 1, "mm": 27.44526280282084, "seed": 1247170998}, {"start": 57.4, "length": 5.0, "steps": 100, "hit": 0, "mm": 131.59530951221998, "seed": 250182349}, {"start": 62.45, "length": 3.2, "steps": 64, "hit": 1, "mm": 42.132352090548245, "seed": 313680923}, {"start": 65.7, "length": 5.0, "steps": 100, "hit": 0, "mm": 130.559634863162, "seed": 1216461280}, {"start": 70.75, "length": 1.2, "steps": 24, "hit": 1, "mm": 42.62250265466438, "seed": 1122980601}], "last": [{"start": 0.0, "length": 3.6, "steps": 72, "hit": 1, "mm": 45.79611485108275, "seed": 942082305}, {"start": 3.65, "length": 1.0, "steps": 20, "hit": 1, "mm": 41.15816292679506, "seed": 1145077126}, {"start": 4.7, "length": 5.0, "steps": 100, "hit": 0, "mm": 110.15738184815413, "seed": 1773871898}, {"start": 9.75, "length": 2.35, "steps": 47, "hit": 1, "mm": 39.08498220605574, "seed": 1980789688}, {"start": 12.15, "length": 5.0, "steps": 100, "hit": 0, "mm": 124.83209798564047, "seed": 2047133773}, {"start": 17.2, "length": 5.0, "steps": 100, "hit": 0, "mm": 139.02299785010865, "seed": 1988008269}, {"start": 22.25, "length": 5.0, "steps": 100, "hit": 0, "mm": 132.9520168697319, "seed": 381818397}, {"start": 27.3, "length": 3.8, "steps": 76, "hit": 1, "mm": 49.50551183268444, "seed": 889207412}, {"start": 31.15, "length": 4.25, "steps": 85, "hit": 1, "mm": 38.907073699086276, "seed": 2058534300}, {"start": 35.45, "length": 5.0, "steps": 100, "hit": 0, "mm": 170.07338020153153, "seed": 84665779}, {"start": 40.5, "length": 5.0, "steps": 100, "hit": 0, "mm": 133.59746607141844, "seed": 2094013439}, {"start": 45.55, "length": 4.05, "steps": 81, "hit": 1, "mm": 45.36006065351691, "seed": 523372485}, {"start": 49.65, "length": 1.4, "steps": 28, "hit": 1, "mm": 35.321557230820076, "seed": 851009484}, {"start": 51.1, "length": 1.1, "steps": 22, "hit": 1, "mm": 35.814921260126646, "seed": 1252261916}, {"start": 52.25, "length": 1.3, "steps": 26, "hit": 1, "mm": 42.89142141502065, "seed": 1768303234}, {"start": 53.6, "length": 1.2, "steps": 24, "hit": 1, "mm": 40.79079949917416, "seed": 1247170998}, {"start": 54.85, "length": 2.95, "steps": 59, "hit": 1, "mm": 47.186547240391285, "seed": 250182349}, {"start": 57.85, "length": 1.0, "steps": 20, "hit": 1, "mm": 30.02067862630676, "seed": 313680923}, {"start": 58.9, "length": 1.1, "steps": 22, "hit": 1, "mm": 48.23124011006003, "seed": 1216461280}, {"start": 60.05, "length": 1.25, "steps": 25, "hit": 1, "mm": 29.827540049666027, "seed": 1122980601}], "small": [{"start": 0.0, "length": 1.1, "steps": 22, "hit": 1, "mm": 40.200293222936004, "seed": 942082305}, {"start": 1.15, "length": 5.0, "steps": 100, "hit": 0, "mm": 144.9545167745084, "seed": 1145077126}, {"start": 6.2, "length": 5.0, "steps": 100, "hit": 0, "mm": 153.5791244871345, "seed": 1773871898}, {"start": 11.25, "length": 5.0, "steps": 100, "hit": 0, "mm": 145.87504393653998, "seed": 1980789688}, {"start": 16.3, "length": 5.0, "steps": 100, "hit": 0, "mm": 143.67954378290096, "seed": 2047133773}, {"start": 21.35, "length": 5.0, "steps": 100, "hit": 0, "mm": 212.59198410171302, "seed": 1988008269}, {"start": 26.4, "length": 5.0, "steps": 100, "hit": 0, "mm": 157.29244353437232, "seed": 381818397}, {"start": 31.45, "length": 5.0, "steps": 100, "hit": 0, "mm": 268.1826509709059, "seed": 889207412}, {"start": 36.5, "length": 1.2, "steps": 24, "hit": 1, "mm": 34.49515753024349, "seed": 2058534300}, {"start": 37.75, "length": 5.0, "steps": 100, "hit": 0, "mm": 244.18861653858687, "seed": 84665779}, {"start": 42.8, "length": 5.0, "steps": 100, "hit": 0, "mm": 156.3192581352444, "seed": 2094013439}, {"start": 47.85, "length": 5.0, "steps": 100, "hit": 0, "mm": 268.3757625477996, "seed": 523372485}, {"start": 52.9, "length": 5.0, "steps": 100, "hit": 0, "mm": 188.13959036241755, "seed": 851009484}, {"start": 57.95, "length": 1.15, "steps": 23, "hit": 1, "mm": 24.76521250344455, "seed": 1252261916}, {"start": 59.15, "length": 1.3, "steps": 26, "hit": 1, "mm": 41.179136687573234, "seed": 1768303234}, {"start": 60.5, "length": 1.25, "steps": 25, "hit": 1, "mm": 19.825216985025417, "seed": 1247170998}, {"start": 61.8, "length": 5.0, "steps": 100, "hit": 0, "mm": 59.27517974993338, "seed": 250182349}, {"start": 66.85, "length": 1.7, "steps": 34, "hit": 1, "mm": 33.32559982766428, "seed": 313680923}, {"start": 68.6, "length": 5.0, "steps": 100, "hit": 0, "mm": 100.88184955302087, "seed": 1216461280}, {"start": 73.65, "length": 1.25, "steps": 25, "hit": 1, "mm": 22.77003058990509, "seed": 1122980601}], "expert": [{"start": 0.0, "length": 1.0, "steps": 20, "hit": 1, "mm": 44.234535655088806, "seed": 942082305}, {"start": 1.05, "length": 0.95, "steps": 19, "hit": 1, "mm": 40.16869619338959, "seed": 1145077126}, {"start": 2.05, "length": 1.6, "steps": 32, "hit": 1, "mm": 43.490692437277396, "seed": 1773871898}, {"start": 3.7, "length": 1.65, "steps": 33, "hit": 1, "mm": 46.01116523417081, "seed": 1980789688}, {"start": 5.4, "length": 1.35, "steps": 27, "hit": 1, "mm": 35.436205598788625, "seed": 2047133773}, {"start": 6.8, "length": 1.4, "steps": 28, "hit": 1, "mm": 48.78791360448037, "seed": 1988008269}, {"start": 8.25, "length": 5.0, "steps": 100, "hit": 0, "mm": 129.0642037045466, "seed": 381818397}, {"start": 13.3, "length": 4.85, "steps": 97, "hit": 1, "mm": 40.287535378776255, "seed": 889207412}, {"start": 18.2, "length": 1.2, "steps": 24, "hit": 1, "mm": 44.68925374516606, "seed": 2058534300}, {"start": 19.45, "length": 1.15, "steps": 23, "hit": 1, "mm": 17.50739616189495, "seed": 84665779}, {"start": 20.65, "length": 1.1, "steps": 22, "hit": 1, "mm": 47.82047432979112, "seed": 2094013439}, {"start": 21.8, "length": 1.25, "steps": 25, "hit": 1, "mm": 40.77868391828269, "seed": 523372485}, {"start": 23.1, "length": 1.35, "steps": 27, "hit": 1, "mm": 18.296685553137127, "seed": 851009484}, {"start": 24.5, "length": 1.1, "steps": 22, "hit": 1, "mm": 19.513907770009222, "seed": 1252261916}, {"start": 25.65, "length": 1.35, "steps": 27, "hit": 1, "mm": 35.89994319972413, "seed": 1768303234}, {"start": 27.05, "length": 1.15, "steps": 23, "hit": 1, "mm": 43.95836932258492, "seed": 1247170998}, {"start": 28.25, "length": 3.35, "steps": 67, "hit": 1, "mm": 47.16789038994967, "seed": 250182349}, {"start": 31.65, "length": 0.95, "steps": 19, "hit": 1, "mm": 47.34921804280289, "seed": 313680923}, {"start": 32.65, "length": 1.1, "steps": 22, "hit": 1, "mm": 36.48927199696554, "seed": 1216461280}, {"start": 33.8, "length": 1.2, "steps": 24, "hit": 1, "mm": 41.44585704430899, "seed": 1122980601}]},labels={"best": "10k · эпоха 97", "last": "10k · эпоха 100", "small": "1k · эпоха 95", "expert": "RL-эксперт"},folder="measurements/";
+const $=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
+const vids=many("video"),sels=many("select"),outputs=many("output"),slider=$("input"),btn=$("#go");
+let index=1, spans=[],playing=false,anim=0,t0=0,base=0;
+function stop(){playing=false;cancelAnimationFrame(anim);vids.forEach(v=>v.pause());btn.textContent="▶ Воспроизвести пару";}
+function seek(t){
+ slider.value=t;
+ vids.forEach((v,k)=>{if(v.readyState>=1)v.currentTime=spans[k].start+Math.min(t,spans[k].length);});
+ clockText(t);
+}
+function clockText(t){$("#clock").textContent=t.toFixed(2)+" / "+Number(slider.max).toFixed(2)+" с";}
+function update(){
+ stop();const [a,b]=sels.map(s=>s.value);
+ spans=[data[a][index],data[b][index]];slider.max=Math.max(...spans.map(s=>s.length));
+ $("#picks").replaceChildren();let differences=0;
+ data[a].forEach((row,i)=>{
+  const el=document.createElement("button"),diff=row.hit!==data[b][i].hit;
+  if(diff)differences++;
+  el.textContent=i+1;el.classList.toggle("diff",diff);el.classList.toggle("active",i===index);
+  el.onclick=()=>{index=i;update()};$("#picks").append(el);
+ });
+ $("#info").textContent="Старт "+(index+1)+"  ·  seed "+spans[0].seed;
+ $("#pairs").textContent="Разные исходы на "+differences+" из "+data[a].length+" стартов";
+ vids.forEach((v,k)=>{
+  const file=folder+sels[k].value+".mp4",r=spans[k];
+  $("#raw"+k).href=file;
+  if(v.getAttribute("src")!==file){v.src=file;v.load();}
+  outputs[k].innerHTML='<strong class="'+(r.hit?'':'miss')+'">'+(r.hit?'Доставка':'Без доставки')+'</strong> · '+r.mm.toFixed(1)+' мм · '+r.steps+' шагов';
+ });
+ seek(0);
+}
+function tick(now){
+ if(!playing)return;
+ const t=Math.min(Number(slider.max),base+(now-t0)/1000);
+ slider.value=t;clockText(t);
+ vids.forEach((v,k)=>{
+   const s=spans[k];
+   if(t>=s.length){if(!v.paused)v.pause();if(Math.abs(v.currentTime-s.start-s.length)>.001)v.currentTime=s.start+s.length;}
+   else if(v.readyState>=2&&Math.abs(v.currentTime-s.start-t)>.12)v.currentTime=s.start+t;
+ });
+ if(t>=Number(slider.max)){stop();return;}
+ anim=requestAnimationFrame(tick);
+}
+sels.forEach((s,k)=>{
+ for(const [id,title] of Object.entries(labels))s.add(new Option(title,id));
+ s.selectedIndex=k;s.onchange=update;
+ const v=vids[k];v.onloadedmetadata=()=>{v.currentTime=spans[k].start+Math.min(+slider.value,spans[k].length)};
+ v.onerror=()=>{$("#error").textContent="Распакуйте ZIP целиком и откройте страницу в браузере с поддержкой MP4."};
+});
+btn.onclick=async()=>{
+ if(playing){stop();return;}
+ if(+slider.value>=+slider.max-.005)seek(0);
+ base=+slider.value;seek(base);
+ try{
+ playing=true;btn.textContent="Пауза";
+ await Promise.all(vids.map((v,k)=>base<spans[k].length?v.play():Promise.resolve()));
+ if(!playing)return;t0=performance.now();anim=requestAnimationFrame(tick);
+ }catch(e){if(playing){stop();$("#error").textContent="Не удалось начать просмотр. Откройте MP4 по ссылке.";}}
+};
+slider.oninput=()=>{stop();seek(+slider.value)};
+$("#again").onclick=()=>{stop();seek(0)};
+update();
+</script></html>

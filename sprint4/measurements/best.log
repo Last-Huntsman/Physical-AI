@@ -1,0 +1,22 @@
+best cuda logs/bc_10k/checkpoints/best.pt 7a55f66c4ba59fa4184fd22405856b642965d10dba25dd74fb65351fd64b0c60
+1 942082305 71 success
+2 1145077126 100 cube dropped after lift
+3 1773871898 91 success
+4 1980789688 100 cube dropped after lift
+5 2047133773 100 cube dropped after lift
+6 1988008269 87 success
+7 381818397 86 success
+8 889207412 99 success
+9 2058534300 24 success
+10 84665779 100 cube dropped after lift
+11 2094013439 23 success
+12 523372485 55 success
+13 851009484 100 cube dropped after lift
+14 1252261916 22 success
+15 1768303234 50 success
+16 1247170998 24 success
+17 250182349 100 cube dropped after lift
+18 313680923 64 success
+19 1216461280 100 cube dropped after lift
+20 1122980601 24 success
+SR@100 = 13/20

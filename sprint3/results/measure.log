@@ -1,0 +1,122 @@
+cuda:0 150 0.02
+logs/baseline/model_1000.pt 556614b58f354065358a6a8955413d0f1b1852a5f5b5689c62ce2c685833f3ef
+Device -- cuda:0
+Key device -- {CudaDevice(id=0)}
+obs_shape: 66
+JITing reset and step
+Done JITing reset and step
+cfg={'algorithm': {'class_name': 'PPO', 'clip_param': 0.2, 'desired_kl': 0.01, 'entropy_coef': 0.01, 'gamma': 0.97, 'lam': 0.95, 'learning_rate': 0.001, 'max_grad_norm': 1.0, 'num_learning_epochs': 4, 'num_mini_batches': 8, 'schedule': 'adaptive', 'use_clipped_value_loss': True, 'value_loss_coef': 1.0}, 'checkpoint': -1, 'empirical_normalization': True, 'experiment_name': 'test', 'load_run': '-1', 'max_iterations': 100000, 'num_steps_per_env': 40, 'policy': {'activation': 'elu', 'actor_hidden_dims': [512, 256, 128], 'class_name': 'ActorCritic', 'critic_hidden_dims': [512, 256, 128], 'init_noise_std': 1.0}, 'resume': False, 'resume_path': None, 'run_name': '', 'runner_class_name': 'OnPolicyRunner', 'save_interval': 50, 'seed': 1}
+cfg={'algorithm': {'class_name': 'PPO', 'clip_param': 0.2, 'desired_kl': 0.01, 'entropy_coef': 0.01, 'gamma': 0.97, 'lam': 0.95, 'learning_rate': 0.001, 'max_grad_norm': 1.0, 'num_learning_epochs': 4, 'num_mini_batches': 8, 'schedule': 'adaptive', 'use_clipped_value_loss': True, 'value_loss_coef': 1.0}, 'checkpoint': -1, 'empirical_normalization': True, 'experiment_name': 'test', 'load_run': '-1', 'max_iterations': 100000, 'num_steps_per_env': 40, 'resume': False, 'resume_path': None, 'run_name': '', 'runner_class_name': 'OnPolicyRunner', 'save_interval': 50, 'seed': 1, 'actor': {'class_name': 'rsl_rl.models.mlp_model.MLPModel', 'hidden_dims': [512, 256, 128], 'activation': 'elu', 'distribution_cfg': {'class_name': 'rsl_rl.modules.distribution.GaussianDistribution', 'init_std': 1.0}}, 'critic': {'class_name': 'rsl_rl.models.mlp_model.MLPModel', 'hidden_dims': [512, 256, 128], 'activation': 'elu'}, 'obs_groups': {'actor': ['state'], 'critic': ['state']}}
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ['state']
+	 critic :  ['state']
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=66, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=8, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): Identity()
+  (mlp): MLP(
+    (0): Linear(in_features=66, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+/usr/local/lib/python3.10/dist-packages/jax/_src/interpreters/xla.py:119: RuntimeWarning: overflow encountered in cast
+  return np.asarray(x, dtypes.canonicalize_dtype(x.dtype))
+baseline 142 1 0.01729
+baseline 143 1 0.00829
+baseline 144 1 0.02105
+baseline 145 0 0.05901
+baseline 146 1 0.01064
+baseline 147 1 0.00871
+baseline 148 1 0.00778
+baseline 149 1 0.01072
+baseline 150 1 0.00819
+baseline 151 1 0.02302
+baseline 9 / 10
+baseline_noise 142 0 0.32004
+baseline_noise 143 1 0.00987
+baseline_noise 144 0 0.67871
+baseline_noise 145 1 0.01939
+baseline_noise 146 0 0.39355
+baseline_noise 147 1 0.01114
+baseline_noise 148 0 0.44612
+baseline_noise 149 1 0.01076
+baseline_noise 150 1 0.01652
+baseline_noise 151 0 0.45228
+baseline_noise 5 / 10
+logs/max_iters_500/model_499.pt 86a006a743a08384bf2e832bbc49fec9a62efba32d508a57a8de48595e4e9d54
+max_iters_500 142 0 0.09964
+max_iters_500 143 1 0.00565
+max_iters_500 144 0 0.0626
+max_iters_500 145 0 0.10758
+max_iters_500 146 1 0.01122
+max_iters_500 147 1 0.02275
+max_iters_500 148 1 0.03344
+max_iters_500 149 1 0.01572
+max_iters_500 150 1 0.03251
+max_iters_500 151 0 0.09806
+max_iters_500 6 / 10
+max_iters_500_noise 142 0 0.10867
+max_iters_500_noise 143 1 0.00649
+max_iters_500_noise 144 0 0.07972
+max_iters_500_noise 145 0 0.10912
+max_iters_500_noise 146 0 0.18507
+max_iters_500_noise 147 1 0.03034
+max_iters_500_noise 148 0 0.43652
+max_iters_500_noise 149 0 0.35467
+max_iters_500_noise 150 0 0.05107
+max_iters_500_noise 151 0 0.12797
+max_iters_500_noise 2 / 10
+logs/box_target_strong/model_1000.pt 7eb08ad41d14141ae229aa7d810807a32e4e23fed4cd96bd9d080761d7c0ef66
+box_target_strong 142 0 0.42898
+box_target_strong 143 0 0.37301
+box_target_strong 144 0 0.3722
+box_target_strong 145 0 0.30926
+box_target_strong 146 0 0.37317
+box_target_strong 147 0 0.37869
+box_target_strong 148 0 0.41512
+box_target_strong 149 0 0.4719
+box_target_strong 150 0 0.44406
+box_target_strong 151 0 0.50017
+box_target_strong 0 / 10
+logs/qpos_strong/model_1000.pt c0c6a3ede144de1ba8e7c594c830d9bdb70e8f2554a5690a33d6ab42364f601c
+qpos_strong 142 0 0.42898
+qpos_strong 143 0 0.37301
+qpos_strong 144 0 0.3722
+qpos_strong 145 0 0.3098
+qpos_strong 146 0 0.37317
+qpos_strong 147 0 0.37675
+qpos_strong 148 0 0.41512
+qpos_strong 149 0 0.4719
+qpos_strong 150 0 0.44406
+qpos_strong 151 0 0.50017
+qpos_strong 0 / 10
+logs/box_target_zero/model_1000.pt cd81ea711030d1aa52d9abe6ef852ff4731c62d3905d3fd91e763900807e72cf
+box_target_zero 142 0 0.436
+box_target_zero 143 0 0.37345
+box_target_zero 144 0 0.42383
+box_target_zero 145 0 0.48433
+box_target_zero 146 0 0.3159
+box_target_zero 147 0 0.22782
+box_target_zero 148 0 0.42541
+box_target_zero 149 0 0.38373
+box_target_zero 150 0 0.44232
+box_target_zero 151 0 0.49619
+box_target_zero 0 / 10
